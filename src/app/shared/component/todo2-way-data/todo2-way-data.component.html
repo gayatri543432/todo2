@@ -1,0 +1,83 @@
+<div class="row">
+    <div class="col-md-6 mb-5">
+        <div class="card">
+            <div class="card-body">
+
+                <h2 class="text-center">
+                    {{isInEditMode ? 'Update Todo' : 'Add Todo'}}
+                </h2>
+
+                <div class="form-group">
+                    <label for="todoItem">
+                        Todo Item*
+                    </label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        [(ngModel)]="todoItem"
+                    >
+                </div>
+                <button
+                    (click)="onSubmit()"
+                    *ngIf="!isInEditMode"
+                    class="btn-block"
+                    mat-raised-button
+                    color="primary">
+                    Add Todo
+                </button>
+                <button
+                    (click)="onUpdate()"
+                    *ngIf="isInEditMode"
+                    class="btn-block"
+                    mat-raised-button
+                    color="accent">
+                    Update Todo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-5">
+        <ul
+            class="list-group"
+            *ngIf="todoArr.length > 0; else noTodo">
+
+            <li
+                class="list-group-item d-flex justify-content-between"
+                *ngFor="let todo of todoArr; trackBy: trackById">
+
+                <strong>
+                    {{todo.todoItem}}
+                </strong>
+
+                <div>
+
+                    <button
+                        (click)="onEdit(todo)"
+                        mat-raised-button
+                        color="primary"
+                        class="mr-3">
+                        Edit
+                    </button>
+
+                    <button
+                        (click)="onRemove(todo.todoId)"
+                        mat-raised-button
+                        color="warn">
+                        Delete
+                    </button>
+                </div>
+            </li>
+        </ul>
+
+        <ng-template #noTodo>
+
+            <p class="alert alert-info">
+                No Todos Data!!
+            </p>
+
+        </ng-template>
+
+    </div>
+
+</div>
